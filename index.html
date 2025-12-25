@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10b981">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <!-- About Section (First View) -->
+    <section id="about-section" class="active-section">
+        <div class="glass-container about-container">
+            <h1 class="main-title">أهلاً بكم في لعبتنا!</h1>
+            <div class="content-wrapper">
+                <p class="intro-text">تم تصميم هذه اللعبة بكل حب واجتهاد بواسطة:</p>
+                <div class="creators">
+                    <div class="creator-card">
+                        <div class="creator-img-wrapper">
+                            <img src="mostafa.jpg" alt="Mostafa Mohamed Ghaly" class="creator-img">
+                        </div>
+                        <h3>مصطفى محمد غالي</h3>
+                    </div>
+                </div>
+                <div class="story-text">
+                    <p>بدأت رحلتنا في تطوير هذه اللعبة ونحن طلاب بالصف <span class="highlight">الثاني الإعدادي</span> في
+                        فصول بلطيم الجديدة التعليمية (مدرسة بلطيم الإعدادية).</p>
+                    <p>لم يكن هذا العمل ليكتمل لولا الدعم والتشجيع الذي تلقيناه من مدرستنا.</p>
+                </div>
+
+                <div class="supervision">
+                    <div class="supervisor">
+                        <small>تحت إشراف:</small>
+                        <h3>الأستاذة غادة سمير بيومي</h3>
+                    </div>
+                    <div class="supervisor">
+                        <small>مديرة المدرسة:</small>
+                        <h3>الأستاذة هدى محمد عبدالعاطي</h3>
+                    </div>
+                </div>
+
+                <p class="final-wish">نتمنى أن تنال لعبتنا إعجابكم 🌟</p>
+
+                <button id="start-btn" class="glow-on-hover">ابـدأ اللعـب <i class="fa-solid fa-gamepad"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Setup Section -->
+    <section id="setup-section" class="hidden-section">
+        <div class="glass-container setup-container">
+            <h2>إعدادات اللعبة</h2>
+
+            <div class="option-group">
+                <h3>نوع اللعبة</h3>
+                <div class="toggle-options">
+                    <button class="option-btn active" data-mode="pve">ضد الكمبيوتر</button>
+                    <button class="option-btn" data-mode="pvp">لاعب ضد لاعب</button>
+                </div>
+            </div>
+
+            <div class="option-group" id="difficulty-group">
+                <h3>المستوى</h3>
+                <div class="toggle-options">
+                    <button class="option-btn" data-diff="easy">سهل</button>
+                    <button class="option-btn active" data-diff="medium">متوسط</button>
+                    <button class="option-btn" data-diff="hard">صعب</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <h3>نظام الجولات</h3>
+                <div class="toggle-options">
+                    <button class="option-btn active" data-rounds="1">ماتش سريع</button>
+                    <button class="option-btn" data-rounds="4">4 جولات</button>
+                    <button class="option-btn" data-rounds="6">6 جولات</button>
+                    <button class="option-btn" data-rounds="12">12 جولة</button>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="back-to-about" class="secondary-btn">رجوع</button>
+                <button id="launch-game-btn" class="glow-on-hover">إبدأ المباراة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Board Section -->
+    <section id="game-section" class="hidden-section">
+        <div class="glass-container game-container">
+            <div class="game-header">
+                <div class="score-board">
+                    <div class="player p1 active-turn">
+                        <span class="name">اللاعب X</span>
+                        <span class="score" id="score-x">0</span>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="player p2">
+                        <span class="name">اللاعب O</span>
+                        <span class="score" id="score-o">0</span>
+                    </div>
+                </div>
+                <div class="round-info">
+                    جولة <span id="current-round">1</span> من <span id="total-rounds">1</span>
+                </div>
+            </div>
+
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <div class="status-msg" id="status-message">دور اللاعب X</div>
+
+            <div class="game-actions">
+                <button id="quit-game" class="secondary-btn">خروج للصفحة الرئيسية</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Overlay -->
+    <div id="result-overlay" class="overlay hidden">
+        <div class="glass-container result-card">
+            <h2 id="winner-title">الفائز!</h2>
+            <p id="winner-msg">مبروك للاعب X</p>
+            <button id="next-action-btn" class="glow-on-hover">الجولة التالية</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker Registered'))
+                    .catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
